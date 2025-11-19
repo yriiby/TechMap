@@ -1,0 +1,117 @@
+﻿<Window x:Class="TechMap.MainWindow"
+       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="TechMap v.1.0" 
+        Height="700" Width="900"
+        Background="#FFE0E0E0">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <TextBlock Grid.Row="0" Text="TechMap" FontSize="24" FontWeight="Bold" 
+                   HorizontalAlignment="Center" Margin="0,0,0,20" Foreground="#FF333333"/>
+
+        <!-- Панель ввода данных -->
+        <GroupBox Grid.Row="1" Header="Добавление детали" Background="#FFD0D0D0" BorderBrush="#FFA0A0A0">
+            <StackPanel Orientation="Vertical" Margin="5">
+                <!-- Основные данные -->
+                <StackPanel Orientation="Horizontal" Margin="0,5">
+                    <TextBlock Text="Номер детали:" Width="100" VerticalAlignment="Center"/>
+                    <TextBox x:Name="txtPartNumber" Width="120" Margin="5"/>
+
+                    <TextBlock Text="Название:" Width="80" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                    <TextBox x:Name="txtPartName" Width="200" Margin="5"/>
+
+                    <TextBlock Text="Количество:" Width="80" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                    <TextBox x:Name="txtQuantity" Width="80" Margin="5" Text="1"/>
+                </StackPanel>
+
+                <!-- Данные о материале -->
+                <StackPanel Orientation="Horizontal" Margin="0,5">
+                    <TextBlock Text="Материал:" Width="100" VerticalAlignment="Center"/>
+                    <ComboBox x:Name="cmbMaterial" Width="150" Margin="5">
+                        <ComboBoxItem Content="Сталь 3"/>
+                        <ComboBoxItem Content="Сталь 45"/>
+                        <ComboBoxItem Content="Алюминий"/>
+                        <ComboBoxItem Content="Латунь"/>
+                        <ComboBoxItem Content="Медь"/>
+                    </ComboBox>
+
+                    <TextBlock Text="Тип проката:" Width="80" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                    <ComboBox x:Name="cmbRollType" Width="150" Margin="5">
+                        <ComboBoxItem Content="Лист"/>
+                        <ComboBoxItem Content="Пруток"/>
+                        <ComboBoxItem Content="Труба"/>
+                        <ComboBoxItem Content="Уголок"/>
+                        <ComboBoxItem Content="Швеллер"/>
+                    </ComboBox>
+                </StackPanel>
+
+                <!-- Размеры -->
+                <StackPanel Orientation="Horizontal" Margin="0,5">
+                    <TextBlock Text="Размеры:" Width="100" VerticalAlignment="Center"/>
+                    <TextBlock Text="Длина:" VerticalAlignment="Center"/>
+                    <TextBox x:Name="txtLength" Width="60" Margin="5" Text="0"/>
+
+                    <TextBlock Text="Ширина:" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                    <TextBox x:Name="txtWidth" Width="60" Margin="5" Text="0"/>
+
+                    <TextBlock Text="Толщина:" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                    <TextBox x:Name="txtThickness" Width="60" Margin="5" Text="0"/>
+
+                    <TextBlock Text="Диаметр:" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                    <TextBox x:Name="txtDiameter" Width="60" Margin="5" Text="0"/>
+                </StackPanel>
+
+                <!-- Родительская сборка -->
+                <StackPanel Orientation="Horizontal" Margin="0,5">
+                    <TextBlock Text="Родительская сборка:" Width="120" VerticalAlignment="Center"/>
+                    <ComboBox x:Name="cmbParentAssembly" Width="200" Margin="5"/>
+                    <CheckBox x:Name="chkIsAssembly" Content="Это сборочная единица" Margin="20,0,0,0" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- Кнопки -->
+                <StackPanel Orientation="Horizontal" Margin="0,10">
+                    <Button x:Name="btnAddPart" Content="Добавить деталь" Click="BtnAddPart_Click" 
+                            Background="#FFC0C0C0" BorderBrush="#FFA0A0A0" Margin="5" Padding="10,5"/>
+                    <Button x:Name="btnOpenNorming" Content="Нормирование операций" Click="BtnOpenNorming_Click"
+                            Background="#FFC0C0C0" BorderBrush="#FFA0A0A0" Margin="5" Padding="10,5"/>
+                    <Button x:Name="btnGenerateReport" Content="Создать отчет Excel" Click="BtnGenerateReport_Click"
+                            Background="#FFC0C0C0" BorderBrush="#FFA0A0A0" Margin="5" Padding="10,5"/>
+                    <Button x:Name="btnSaveData" Content="Сохранить данные" Click="BtnSaveData_Click"
+                            Background="#FFC0C0C0" BorderBrush="#FFA0A0A0" Margin="5" Padding="10,5"/>
+                    <Button x:Name="btnLoadData" Content="Загрузить данные" Click="BtnLoadData_Click"
+                            Background="#FFC0C0C0" BorderBrush="#FFA0A0A0" Margin="5" Padding="10,5"/>
+                </StackPanel>
+            </StackPanel>
+        </GroupBox>
+
+        <!-- Список деталей -->
+        <GroupBox Grid.Row="2" Header="Список деталей" Background="#FFD0D0D0" BorderBrush="#FFA0A0A0" Margin="0,10,0,0">
+            <DataGrid x:Name="dgParts" AutoGenerateColumns="False" Background="#FFE8E8E8">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Номер" Binding="{Binding PartNumber}" Width="80"/>
+                    <DataGridTextColumn Header="Название" Binding="{Binding PartName}" Width="200"/>
+                    <DataGridTextColumn Header="Кол-во" Binding="{Binding Quantity}" Width="60"/>
+                    <DataGridTextColumn Header="Материал" Binding="{Binding Material}" Width="100"/>
+                    <DataGridTextColumn Header="Тип проката" Binding="{Binding RollType}" Width="100"/>
+                    <DataGridTextColumn Header="Размеры" Binding="{Binding Dimensions}" Width="150"/>
+                    <DataGridTextColumn Header="Родитель" Binding="{Binding ParentAssembly}" Width="120"/>
+                    <DataGridTextColumn Header="Сборка" Binding="{Binding IsAssembly}" Width="70"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </GroupBox>
+
+        <!-- Статусная строка -->
+        <StatusBar Grid.Row="3" Background="#FFC0C0C0">
+            <StatusBarItem>
+                <TextBlock x:Name="txtStatus" Text="Готов"/>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>
